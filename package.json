@@ -1,0 +1,13 @@
+{
+  "name": "yule-secret-santa",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "description": "Yule — Secret Santa webapp with animated winter village and PIN-sealed gift slips.",
+  "scripts": {
+    "build": "bun run server/build.ts",
+    "start": "bun run server/index.ts",
+    "dev": "bun --watch run server/index.ts",
+    "test": "bun test"
+  }
+}

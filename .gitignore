@@ -1,0 +1,9 @@
+data/*.sqlite*
+public/app.js
+public/app.js.map
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store

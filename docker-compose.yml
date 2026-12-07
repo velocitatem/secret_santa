@@ -1,0 +1,32 @@
+services:
+  yule:
+    build: .
+    restart: unless-stopped
+    expose:
+      - "3000"
+    # For standalone local Docker Compose outside Dokploy, uncomment to publish on host port 3007:
+    # ports:
+    #   - "3007:3000"
+    environment:
+      PORT: "3000"
+      HOST: "0.0.0.0"
+      SECRET_SANTA_DB: /app/data/secretsanta.sqlite
+      SEED_DEMO: ${SEED_DEMO:-true}
+      PUBLIC_URL: ${PUBLIC_URL:-}
+    volumes:
+      - yule-data:/app/data
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "bun",
+          "-e",
+          "const r = await fetch('http://127.0.0.1:3000/api/health'); if (!r.ok) process.exit(1);",
+        ]
+      interval: 30s
+      timeout: 5s
+      start_period: 5s
+      retries: 3
+
+volumes:
+  yule-data:
