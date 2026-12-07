@@ -359,7 +359,20 @@ function renderMain(): void {
   const ex = state.exchange;
 
   if (!ex) {
-    mainRoot.innerHTML = `<div class="boot-note">Warming up the village…</div>`;
+    if (!booted) {
+      mainRoot.innerHTML = `<div class="boot-note">Warming up the village…</div>`;
+      return;
+    }
+    mainRoot.innerHTML = `
+      <div class="boot-note">
+        <p>No group here yet.</p>
+        <button type="button" class="btn-pine" id="btn-new-exchange">+ New Group</button>
+      </div>
+    `;
+    document.getElementById('btn-new-exchange')?.addEventListener('click', () => {
+      state.newModalOpen = true;
+      renderOverlays();
+    });
     return;
   }
 
@@ -1212,6 +1225,8 @@ window.addEventListener('keydown', (e) => {
   }
 });
 
+let booted = false;
+
 async function boot(): Promise<void> {
   const parsed = parseRoute(window.location.pathname);
   await loadExchangeList();
@@ -1227,9 +1242,10 @@ async function boot(): Promise<void> {
   const targetSlug =
     parsed.slug && state.exchanges.some((e) => e.slug === parsed.slug)
       ? parsed.slug
-      : state.exchanges[0]?.slug || 'pinecone-2026';
+      : state.exchanges[0]?.slug;
 
-  await loadExchangeDetail(targetSlug);
+  if (targetSlug) await loadExchangeDetail(targetSlug);
+  booted = true;
   syncUrl(true);
   render();
 }
